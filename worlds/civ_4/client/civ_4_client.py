@@ -198,7 +198,8 @@ class Civ4Context(CommonContext):
                 network_item = self.locations_info[item]
                 item_name = self.item_names.lookup_in_slot(network_item.item, network_item.player)
                 flag_name = network_item.flags
-                scouts[item] = (item_name, flag_name)
+                player_name = self.player_names[network_item.player]
+                scouts[item] = (item_name, flag_name, player_name)
             print(scouts)
             self.send_message_to_civ_4("GetLocationScouts", {"locations":scouts})
         if cmd == "PrintJSON":
