@@ -171,6 +171,11 @@ class Civ4Context(CommonContext):
                 message_dict["uniqueUnits"] = slot_data.get("unique_units")
                 message_dict["uniqueBuildings"] = slot_data.get("unique_buildings")
                 message_dict["peekableLocations"] = slot_data.get("peekable_locations")
+                message_dict["conquestVictory"] = (slot_data.get("conquest_victory") > 0)
+                message_dict["dominationVictory"] = (slot_data.get("domination_victory") > 0)
+                message_dict["culturalVictory"] = (slot_data.get("cultural_victory") > 0)
+                message_dict["diplomaticVictory"] = (slot_data.get("diplomatic_victory") > 0)
+                message_dict["spaceshipVictory"] = (slot_data.get("spaceship_victory") > 0)
         if args and cmd == "ReceiveItems":
             message_dict = args | message_dict
         if args and cmd == "GetHints":

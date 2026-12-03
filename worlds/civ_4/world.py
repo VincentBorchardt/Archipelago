@@ -70,4 +70,9 @@ class Civ4World(World):
             "unique_units",
             "unique_buildings",
             "peekable_locations",
+            "conquest_victory",
+            "domination_victory",
+            "cultural_victory",
+            "diplomatic_victory",
+            "spaceship_victory",
         )
