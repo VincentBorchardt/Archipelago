@@ -4,7 +4,7 @@ import math
 from typing import TYPE_CHECKING
 
 from rule_builder.options import OptionFilter
-from rule_builder.rules import Has, HasAll, Rule, HasGroup
+from rule_builder.rules import Has, HasAll, Rule, HasGroup, True_, False_
 from . import constants
 
 if TYPE_CHECKING:
@@ -44,10 +44,79 @@ def set_all_location_rules(world: Civ4World) -> None:
     if world.options.resourcesanity:
         set_resourcesanity_rules(world)
 
+    set_victory_conditions(world)
+
 def set_completion_condition(world: Civ4World) -> None:
     # Finally, we need to set a completion condition for our world, defining what the player needs to win the game.
     # For this, we can use world.set_completion_rule.
     world.set_completion_rule(Has("Victory"))
+
+def set_victory_conditions(world: Civ4World):
+    if world.options.conquest_victory > 0:
+        hard_conquest_rule = (Has("Guilds") & Has("Horseback Riding") & Has("Animal Husbandry") &
+                              Has("Mining") & Has("Iron Working") & Has("The Wheel") & Has("Astronomy") &
+                              (Has("Construction") | Has("Engineering")))
+        medium_conquest_rule = True_()
+        easy_conquest_rule = True_()
+
+        if world.options.conquest_victory > 1:
+            medium_conquest_rule = (Has("Rifling") & Has("Military Tradition") & Has("Steel"))
+
+            if world.options.conquest_victory > 2:
+                easy_conquest_rule = (Has("Industrialism") & Has("Assembly Line") & Has("Scientific Method") &
+                                      Has("Combustion") & Has("Artillery"))
+        world.set_rule(world.get_location("Conquest Victory"), hard_conquest_rule & medium_conquest_rule & easy_conquest_rule)
+
+    if world.options.domination_victory > 0:
+        hard_domination_rule = (Has("Guilds") & Has("Horseback Riding") & Has("Animal Husbandry") &
+                              Has("Mining") & Has("Iron Working") & Has("The Wheel") &
+                              (Has("Construction") | Has("Engineering")))
+        medium_domination_rule = True_()
+        easy_domination_rule = True_()
+
+        if world.options.conquest_victory > 1:
+            medium_domination_rule = (Has("Rifling") & Has("Military Tradition") & Has("Steel") & Has("Code of Laws"))
+
+            if world.options.conquest_victory > 2:
+                easy_domination_rule = (Has("Industrialism") & Has("Assembly Line") & Has("Scientific Method") &
+                                      Has("Combustion") & Has("Artillery"))
+
+        world.set_rule(world.get_location("Domination Victory"), hard_domination_rule & medium_domination_rule & easy_domination_rule)
+
+    if world.options.cultural_victory > 0:
+        hard_cultural_rule = Has("Drama") & Has("Music") & Has("Priesthood") & Has("Code of Laws") & Has("Liberalism") & Has("Pottery")
+        medium_cultural_rule = True_()
+        easy_cultural_rule = True_()
+
+        if world.options.cultural_victory > 1:
+            medium_cultural_rule = Has("Radio") & Has("Mass Media")
+
+            if world.options.cultural_victory > 2:
+                 easy_cultural_rule = (Has("Corporation") & Has("Mining") & Has("Medicine") &
+                                       Has("Agriculture") & Has("The Wheel") & Has("Fishing"))
+
+        world.set_rule(world.get_location("Cultural Victory"), hard_cultural_rule & medium_cultural_rule & easy_cultural_rule)
+
+    if world.options.diplomatic_victory > 0:
+        easy_diplomatic_rule = Has("Mass Media") & Has("Agriculture") & Has("Biology") & Has("Civil Service")
+        hard_diplomatic_rule = False_()
+
+        if world.options.diplomatic_victory > 1:
+            hard_diplomatic_rule = Has("Theology") & Has("Monotheism")
+
+        world.set_rule(world.get_location("Diplomatic Victory"), easy_diplomatic_rule | hard_diplomatic_rule)
+
+    if world.options.spaceship_victory > 0:
+        hard_spaceship_rule = (Has("Rocketry") & Has("Composites") & Has("Ecology") & Has("Genetics") &
+                               Has("Superconductors") & Has("Fiber Optics") & Has("Satellites") & Has("Fusion"))
+        easy_spaceship_rule = True_()
+
+        if world.options.spaceship_victory > 1:
+            easy_spaceship_rule = ((Has("Industrialism") & Has("Mining") & Has("The Wheel") &
+                                   Has("Metal Casting") & Has("Assembly Line")) & Has("Corporation") &
+                                   Has("Railroad") & Has("Bronze Working") & Has("Iron Working") & Has("Steam Power"))
+
+        world.set_rule(world.get_location("Spaceship Victory"), hard_spaceship_rule & easy_spaceship_rule)
 
 def set_tech_rules(world: Civ4World) -> None:
     world.set_rule(world.get_location("Archipelago Sailing"), Has("Fishing"))

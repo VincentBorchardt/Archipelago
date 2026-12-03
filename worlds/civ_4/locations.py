@@ -153,18 +153,21 @@ def create_regular_locations(world: Civ4World) -> None:
 
 def create_events(world: Civ4World) -> None:
     # Sometimes, the player may perform in-game actions that allow them to progress which are not related to Items.
-    # In our case, the player must press a button in the top left room to open the final boss door.
     # AP has something for this purpose: "Event locations" and "Event items".
     # An event location is no different than a regular location, except it has the address "None".
     # This location cannot be "sent" and its item cannot be "received", but the item can be used in logic rules.
-    # Since we are creating more locations and adding them to regions, we need to grab those regions again first.
     initial = world.get_region("Initial")
     # TODO add filters for different types of victory (both limiting the normal types and adding faster ones)
     # TODO This also doesn't appear to mean anything yet
-    initial.add_event("Conquest Victory", "Victory", location_type=Civ4Location, item_type=Civ4Item)
-    initial.add_event("Domination Victory", "Victory", location_type=Civ4Location, item_type=Civ4Item)
-    initial.add_event("Cultural Victory", "Victory", location_type=Civ4Location, item_type=Civ4Item)
-    initial.add_event("Spaceship Victory", "Victory", location_type=Civ4Location, item_type=Civ4Item)
-    initial.add_event("Diplomatic Victory", "Victory", location_type=Civ4Location, item_type=Civ4Item)
-    initial.add_event("Time Victory", "Victory", location_type=Civ4Location, item_type=Civ4Item)
-    initial.add_event("Score Victory", "Victory", location_type=Civ4Location, item_type=Civ4Item)
+    if world.options.conquest_victory > 0:
+        initial.add_event("Conquest Victory", "Victory", location_type=Civ4Location, item_type=Civ4Item)
+    if world.options.domination_victory > 0:
+        initial.add_event("Domination Victory", "Victory", location_type=Civ4Location, item_type=Civ4Item)
+    if world.options.cultural_victory > 0:
+        initial.add_event("Cultural Victory", "Victory", location_type=Civ4Location, item_type=Civ4Item)
+    if world.options.spaceship_victory > 0:
+        initial.add_event("Spaceship Victory", "Victory", location_type=Civ4Location, item_type=Civ4Item)
+    if world.options.diplomatic_victory > 0:
+        initial.add_event("Diplomatic Victory", "Victory", location_type=Civ4Location, item_type=Civ4Item)
+    #initial.add_event("Time Victory", "Victory", location_type=Civ4Location, item_type=Civ4Item)
+

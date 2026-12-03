@@ -1,5 +1,7 @@
 from collections.abc import Mapping
 from typing import Any, ClassVar
+
+from Options import OptionError
 from worlds.AutoWorld import World
 
 from . import items, locations, regions, rules, constants
@@ -26,6 +28,11 @@ class Civ4World(World):
 
     # Our world class must have certain functions ("steps") that get called during generation.
     # The main ones are: create_regions, set_rules, create_items.
+    def generate_early(self):
+        if (self.options.conquest_victory == 0 and self.options.domination_victory == 0 and self.options.cultural_victory == 0 and
+                self.options.diplomatic_victory == 0 and self.options.spaceship_victory == 0):
+            raise OptionError("Must include at least valid victory condition.")
+
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
         locations.create_all_locations(self)
