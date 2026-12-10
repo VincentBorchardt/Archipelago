@@ -69,7 +69,6 @@ def create_regular_locations(world: Civ4World) -> None:
             initial.add_locations(modern_techs, Civ4Location)
             initial.add_locations(future_techs, Civ4Location)
     else:
-        # TODO make events for each tech if techsanity isn't on
         for item in FULL_TECH_ARRAY:
             location = item + " Location"
             initial.add_event(location, item, location_type=Civ4Location, item_type=Civ4Item)

@@ -31,7 +31,7 @@ class Civ4World(World):
     def generate_early(self):
         if (self.options.conquest_victory == 0 and self.options.domination_victory == 0 and self.options.cultural_victory == 0 and
                 self.options.diplomatic_victory == 0 and self.options.spaceship_victory == 0):
-            raise OptionError("Must include at least valid victory condition.")
+            raise OptionError("Must include at least one valid victory condition.")
 
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)

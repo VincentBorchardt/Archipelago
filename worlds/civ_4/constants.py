@@ -988,7 +988,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Printing Press": ItemClassification.progression,
     "Nationalism": ItemClassification.progression,
     "Military Science": ItemClassification.useful,
-    "Military Tradition": ItemClassification.useful,
+    "Military Tradition": ItemClassification.progression,
     "Liberalism": ItemClassification.progression,
     "Railroad": ItemClassification.progression,
     "Electricity": ItemClassification.progression,

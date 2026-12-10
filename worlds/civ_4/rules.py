@@ -30,8 +30,7 @@ def set_all_entrance_rules(world: Civ4World) -> None:
 
 def set_all_location_rules(world: Civ4World) -> None:
     # Location rules work no differently from Entrance rules.
-    # Thus, their logical requirements are covered by the Entrance rules of the Entrances that were required to
-    # reach the region.
+    # Thus, their logical requirements are covered by the Entrance rules of the Entrances that were required to reach the region.
     if world.options.techsanity:
         set_tech_rules(world)
 
@@ -65,6 +64,7 @@ def set_victory_conditions(world: Civ4World):
             if world.options.conquest_victory > 2:
                 easy_conquest_rule = (Has("Industrialism") & Has("Assembly Line") & Has("Scientific Method") &
                                       Has("Combustion") & Has("Artillery"))
+
         world.set_rule(world.get_location("Conquest Victory"), hard_conquest_rule & medium_conquest_rule & easy_conquest_rule)
 
     if world.options.domination_victory > 0:
@@ -74,10 +74,10 @@ def set_victory_conditions(world: Civ4World):
         medium_domination_rule = True_()
         easy_domination_rule = True_()
 
-        if world.options.conquest_victory > 1:
+        if world.options.domination_victory > 1:
             medium_domination_rule = (Has("Rifling") & Has("Military Tradition") & Has("Steel") & Has("Code of Laws"))
 
-            if world.options.conquest_victory > 2:
+            if world.options.domination_victory > 2:
                 easy_domination_rule = (Has("Industrialism") & Has("Assembly Line") & Has("Scientific Method") &
                                       Has("Combustion") & Has("Artillery"))
 
@@ -92,7 +92,7 @@ def set_victory_conditions(world: Civ4World):
             medium_cultural_rule = Has("Radio") & Has("Mass Media")
 
             if world.options.cultural_victory > 2:
-                 easy_cultural_rule = (Has("Corporation") & Has("Mining") & Has("Medicine") &
+                easy_cultural_rule = (Has("Corporation") & Has("Mining") & Has("Medicine") &
                                        Has("Agriculture") & Has("The Wheel") & Has("Fishing"))
 
         world.set_rule(world.get_location("Cultural Victory"), hard_cultural_rule & medium_cultural_rule & easy_cultural_rule)
@@ -238,7 +238,7 @@ def set_world_wonder_rules(world:Civ4World) -> None:
     world.set_rule(world.get_location("The Taj Mahal"), Has("Nationalism"))
     world.set_rule(world.get_location("The Temple of Artemis"), Has("Polytheism"))
     world.set_rule(world.get_location("The Three Gorges Dam"), Has("Plastics"))
-    world.set_rule(world.get_location("The United Nations"), Has("Mass Media")) # Requires Diplo Victory
+    world.set_rule(world.get_location("The United Nations"), Has("Mass Media")) # TODO: Requires Diplo Victory
     world.set_rule(world.get_location("University of Sankore"), Has("Paper"))
     world.set_rule(world.get_location("Versailles"), Has("Divine Right"))
 
